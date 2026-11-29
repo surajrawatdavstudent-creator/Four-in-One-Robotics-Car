@@ -17,20 +17,12 @@ A work-in-progress Arduino car designed to support line following, obstacle avoi
 
 ## System design
 
-```mermaid
-flowchart TD
-    A[Mode selection] --> B[Controller]
-    C[Distance and line sensors] --> B
-    D[Wireless commands] --> B
-    B --> E[Motor driver]
-    E --> F[Left and right motors]
-    B --> G[Debug output]
-```
+![Planned driving logic from mode selection through the Arduino and L298N to the motors](docs/project-flow.svg)
 
 The early build uses an Arduino Uno, an L298N motor driver and geared DC motors. The [architecture](docs/ARCHITECTURE.md) covers the planned sensor and wireless interfaces.
 
 ## Next bench test
 
-Establish repeatable control of one motor before integrating sensors. Record the wiring, supply conditions and observed output in the [test log](docs/TEST-LOG.md), then repeat the procedure for the second motor.
+Establish repeatable control of one motor before integrating sensors. Record the wiring, supply conditions and observed output in the [test log](docs/TEST-LOG.md), then repeat the procedure for the second motor. The test log lists the supply, motor, driver and controller checks that still need an observed result.
 
 [Design references](docs/REFERENCES.md) · [MIT license](LICENSE)
