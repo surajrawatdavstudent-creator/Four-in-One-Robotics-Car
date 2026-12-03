@@ -4,7 +4,7 @@ This file records the work completed so far and the lessons learned. Exact dates
 
 ## Initial goal
 
-The original idea was to develop a single car with four capabilities: obstacle avoidance, line following, wireless control, and combined operation through selectable modes.
+The original idea was to develop a single car with four capabilities: obstacle avoidance, line following, person following, and wireless manual control, integrated through selectable modes.
 
 ## Early hardware work
 
@@ -37,6 +37,18 @@ The attempt provided practical exposure to reading motor-driver labels, understa
 The integrated robot is not complete. Reliable motor movement has not yet been demonstrated, so the higher-level modes remain planned.
 
 The next development effort should establish a known and repeatable motor-control result before adding more features.
+
+## 2026-12-03 — Retrospective on the latest troubleshooting phase
+
+**Goal:** Make one geared motor respond reliably before integrating the four intended modes.
+
+**Setup:** Arduino Uno, L298N, HC-SR04, breadboard, jumper wires, geared motor, USB logic supply and a AAA battery holder for motor power. All three driver jumper caps were removed in the later setup. A chassis was also assembled.
+
+**Result:** After roughly 15 days of this latest troubleshooting phase, several wiring and firmware variations, a motor-only test and a test of both driver channels, motor movement still was not achieved. Successful uploads, serial motor commands and obstacle-detection messages were observed. No motor output or loaded supply voltage was measured.
+
+**Lessons:** I learned soldering specifically for this build because several components arrived unpinned. I studied the motor driver's pin functions and direction/speed control, built a chassis, and developed patience and a better understanding of system-level debugging. The project failed as an integrated prototype, but the learning was substantial.
+
+**Next step:** Pause this exact hardware configuration and revisit the idea with suitable alternative components and a measured, independently validated drive subsystem.
 
 ## Update format
 
