@@ -28,7 +28,7 @@ Work items:
 
 **Acceptance criteria:** Readings are repeatable enough for the intended task, with limitations documented.
 
-**Status:** Pending for this robot-car integration.
+**Status:** Basic obstacle-detection messages observed; measured calibration and integration remain pending.
 
 ## Stage 3 — Obstacle-avoidance mode
 
@@ -71,6 +71,16 @@ Work items:
 **Acceptance criteria:** The car responds consistently and stops when a stop command is received or communication is lost.
 
 **Status:** Planned.
+
+## Additional driving mode — Person following
+
+**Goal:** Explore following a designated, consenting participant rather than simply approaching the closest object.
+
+- Research a suitable target-identification method; a single ultrasonic sensor cannot identify a specific person.
+- Define target-loss and stop behavior.
+- Validate target identification and tracking before enabling movement.
+
+**Status:** Planned; not implemented or tested.
 
 ## Stage 6 — Mode selection and integration
 
