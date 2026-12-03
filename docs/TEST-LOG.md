@@ -44,6 +44,23 @@ The motor did not rotate during the attempted test. A basic Arduino motor-contro
 
 No specific component is labelled defective because the available evidence does not establish that.
 
+## Test 002 — Latest motor-only and obstacle-detection integration
+
+**Date:** 2026-12-03 (retrospective)  
+**Status:** Motor integration unsuccessful / cause unresolved
+
+| Item | Builder-reported setup or observation |
+| --- | --- |
+| Control pins | Arduino D5 to ENA, D6 to IN1, D7 to IN2 |
+| Sensor | HC-SR04; serial output reported obstacle detection |
+| Logic power | Arduino USB; L298N 5V regulator jumper removed |
+| Motor supply | Four-slot AAA holder; actual loaded voltage not measured |
+| Driver tests | Channel A and Channel B tested; no integrated motor movement |
+| Firmware | Successful uploads; motor-only test printed Motor ON and Motor OFF |
+| Driver indicator | Red power LED illuminated |
+
+**Conclusion:** The program executed, but the motor did not rotate. A serial command is not proof of electrical output or physical motion. The driver, battery supply, control signals and motor output have not been isolated with electrical measurements. No specific fault is confirmed.
+
 ## Future test records
 
 | Test | Purpose | Completion evidence |
