@@ -1,28 +1,43 @@
 # Four-in-One Robotics Car
 
-A work-in-progress Arduino car designed to support line following, obstacle avoidance, wireless driving and switching between modes on one chassis. This repository records the design and bench experiments.
+An experimental school-level robotics project to build one car capable of four distinct driving modes instead of four separate single-purpose robots.
 
-**Current result:** The motor did not turn during the initial Arduino Uno and L298N test. The cause remains unresolved. The four modes are planned.
+**Status: Prototype unsuccessful — active learning project, not a completed robot.** The chassis was assembled and the Arduino and ultrasonic-detection logic worked in bench tests, but reliable motor movement was not achieved. The exact cause remains unresolved. None of the four driving modes is claimed as completed.
 
-[Development log](docs/DEVELOPMENT-LOG.md) · [Motor test record](docs/TEST-LOG.md) · [Implementation plan](docs/IMPLEMENTATION-PLAN.md)
+## Motivation and original idea
+
+As a school student, I wanted to go beyond common tutorial projects that implement only one feature. My aim was to integrate multiple sensing and control methods on a shared chassis, with a single motor-control system and a mode manager. This was intended as an ambitious, multi-stage learning project rather than a copy of a finished tutorial.
 
 ## Planned modes
 
 | Mode | Intended behavior |
 | --- | --- |
-| Obstacle avoidance | Use an ultrasonic distance reading to decide how to steer |
-| Line following | Use reflectance sensors to follow a marked route |
-| Wireless driving | Translate wireless commands into motor actions |
-| Combined mode | Select between driving modes on the same chassis |
+| Obstacle avoidance | Detect nearby obstacles and make safe movement decisions |
+| Line following | Follow a marked path using reflectance sensing |
+| Person following | Follow a designated, consenting target person; a reliable way to distinguish that person from others remains a research and design challenge |
+| Wireless manual driving | Allow the operator to send movement and stop commands remotely |
 
-## System design
+Automatic mode selection and a shared stop mechanism are integration goals, not a separate demonstrated driving mode. The target-identification and wireless hardware are future design decisions.
 
-![Planned driving logic from mode selection through the Arduino and L298N to the motors](docs/project-flow.svg)
+## Prototype outcome — December 2026
 
-The early build uses an Arduino Uno, an L298N motor driver and geared DC motors. The [architecture](docs/ARCHITECTURE.md) covers the planned sensor and wireless interfaces.
+I assembled a chassis, learned soldering to connect unpinned components and motor wires, and spent approximately 15 days on this latest troubleshooting phase. I tried several wiring and firmware variations and tested both L298N motor channels. The Arduino IDE reported successful upload; the Serial Monitor reported motor commands and obstacle detection. The driver indicator illuminated, but the motor did not rotate in the integrated circuit. A motor-only sketch also failed to produce movement.
 
-## Next bench test
+This was an unsuccessful integration attempt, not evidence that any particular part is defective. Motor-supply voltage and driver output under load were not measured; the software messages did not prove actual motor movement.
 
-Establish repeatable control of one motor before integrating sensors. Record the wiring, supply conditions and observed output in the [test log](docs/TEST-LOG.md), then repeat the procedure for the second motor. The test log lists the supply, motor, driver and controller checks that still need an observed result.
+## What I learned
+
+- Practical soldering and attaching leads to components supplied without headers or wires.
+- L298N power terminals, logic supply, input pins, enable pins, jumper caps and output channels.
+- How control signals determine a geared motor's direction, enable state and speed.
+- Separate motor and logic supplies, common grounding and the importance of adequate power delivery.
+- Chassis assembly, subsystem testing, iterative debugging and patience when a system does not behave as expected.
+- Honest documentation of a negative result, including what was observed and what remains unknown.
+
+## What comes next
+
+I do not consider the idea abandoned. I plan to revisit it with suitable alternative hardware and measured power conditions, establish reliable motor movement first, and then develop each mode separately before integrating them. The lessons from this prototype will guide my next builds.
+
+[Development log](docs/DEVELOPMENT-LOG.md) · [Motor test record](docs/TEST-LOG.md) · [Implementation plan](docs/IMPLEMENTATION-PLAN.md) · [Architecture](docs/ARCHITECTURE.md)
 
 [Design references](docs/REFERENCES.md) · [MIT license](LICENSE)
