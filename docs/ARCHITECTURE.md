@@ -11,6 +11,7 @@ The robot is planned as one platform with separate operating modes. Each mode us
 | Drive mechanism | Move the chassis | DC geared motors available; reliable movement not demonstrated |
 | Distance sensing | Measure distance to obstacles | HC-SR04 available; car integration pending |
 | Line sensing | Detect a contrasting track | Planned; sensor selection pending |
+| Person tracking | Identify and follow a designated consenting target | Planned; method not selected |
 | Wireless input | Send movement commands | Planned; ESP32-based approach under consideration |
 | Mode manager | Prevent conflicting commands | Planned |
 
@@ -32,10 +33,13 @@ The distance sensor provides a reading. The controller can decide whether to con
 ### Line following
 Reflective sensors can distinguish a marked line from its background. The controller uses the sensor pattern to decide whether to move straight or correct its direction. Sensor count, spacing, and calibration remain to be determined.
 
+### Person following
+The robot would follow a designated, consenting participant. Identifying that person reliably is a separate design problem; distance sensing alone cannot establish identity. Target loss must cause a stop. This mode is only planned.
+
 ### Wireless control
 A separate controller sends movement requests. The vehicle-side controller receives a command and passes it to the shared motor-control layer. The communication method is not final.
 
-### Combined operation
+### Mode management (shared integration feature)
 A mode-selection mechanism chooses which source controls the car. Only one mode should issue movement commands at a time. Stop behaviour should take priority over movement commands.
 
 ## Proposed firmware organisation
