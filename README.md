@@ -34,6 +34,19 @@ This was an unsuccessful integration attempt, not evidence that any particular p
 - Chassis assembly, subsystem testing, iterative debugging and patience when a system does not behave as expected.
 - Honest documentation of a negative result, including what was observed and what remains unknown.
 
+## DriveTrace — computational follow-up
+
+The unresolved drive failure motivated **[DriveTrace](research/DriveTrace/README.md)**, an AI-assisted computational experiment investigating the evidence needed to diagnose a stationary DC motor when its controller is reporting successful commands.
+
+- 3,170 synthetic simulations across seven known classes and three unseen fault conditions.
+- Five observation configurations, from command-only to speed, current, supply and driver voltage.
+- 76.4% correct diagnoses across all held-out known cases; 89.7% accuracy among the 85.2% of cases where the classifier accepted a diagnosis.
+- Eleven automated tests, reproducible data, confusion matrices and an interactive offline report.
+
+[Project and source](research/DriveTrace/README.md) · [Original failure case study](research/DriveTrace/CASE_STUDY.md) · [Report and plots](research/DriveTrace/results/)
+
+**Important:** This is a simulated investigation, not a repair or diagnosis of the original motor. The integrated car remains unsuccessful and the actual hardware failure remains unresolved.
+
 ## What comes next
 
 I do not consider the idea abandoned. I plan to revisit it with suitable alternative hardware and measured power conditions, establish reliable motor movement first, and then develop each mode separately before integrating them. The lessons from this prototype will guide my next builds.

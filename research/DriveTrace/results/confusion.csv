@@ -1,0 +1,8 @@
+actual,healthy,weak_supply,enable_loss,bridge_loss,open_load,shaft_jam,high_drag,uncertain
+healthy,106,0,0,0,0,0,0,14
+weak_supply,0,118,0,0,0,0,0,2
+enable_loss,0,0,108,0,0,0,0,12
+bridge_loss,0,0,0,118,0,0,0,2
+open_load,0,0,0,0,115,0,0,5
+shaft_jam,0,0,0,0,0,36,40,44
+high_drag,0,0,0,0,0,34,41,45

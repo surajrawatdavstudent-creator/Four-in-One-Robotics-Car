@@ -1,0 +1,4 @@
+fault,total,healthy,weak_supply,enable_loss,bridge_loss,open_load,shaft_jam,high_drag,uncertain
+supply_and_drag,100,0,100,0,0,0,0,0,0
+open_and_enable,100,0,0,90,0,0,0,0,10
+high_armature_R,100,0,0,0,0,10,0,0,90
